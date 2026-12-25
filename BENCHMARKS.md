@@ -19,7 +19,7 @@ default `bench-fixtures`; put it on the filesystem you want to measure),
 ## What is measured
 
 Workloads (all deterministic: no randomness, index-addressed trees):
-`historical` (exactly 32,503 files / 4,099 dirs, the AGENTS.md baseline shape),
+`historical` (exactly 32,503 files / 4,099 dirs, the original benchmark tree shape),
 `broad`, `high_fanout` (one directory above the 4,096 queue cap), `deep_chain`,
 `file_heavy`, `many_small_roots`, `few_huge_roots`, `nested_markers`, `wide_dir`.
 
@@ -44,7 +44,7 @@ Outputs: `results.json`, `results.csv` (one row per sample), `summary.md`.
   A sample is rejected if the summary line disagrees or the final directory and
   file counts differ from the expected state. Rejected samples are excluded from
   statistics, counted in the summary, and make the runner exit non-zero. This
-  covers the "unlink reports success but deleted nothing" trap in AGENTS.md.
+  catches cases where the CLI reports success without making the expected on-disk change.
 - Shred is reported in its own table, never mixed with ordinary delete, and runs
   on a smaller tree by default because it syncs every file.
 
@@ -97,7 +97,7 @@ absolute times: that baseline is Linux ext4 on 2 cores.
 Measurements are warm-cache: fixtures are created immediately before use and the
 page cache is never dropped, so numbers describe syscall and scheduling cost, not
 cold disk reads. Results are comparable only on the same machine, filesystem and
-core count. The historical baseline in AGENTS.md was macOS APFS with 12 logical
+core count. The historical macOS baseline used APFS with 12 logical
 cores; this harness reproduces its tree shape, not its hardware. Compare trends
 between commits on one machine.
 
